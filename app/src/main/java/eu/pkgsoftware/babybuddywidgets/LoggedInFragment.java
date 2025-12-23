@@ -107,6 +107,12 @@ public class LoggedInFragment extends BaseFragment {
                 babyAdapter.activeViewChanged(child);
 
                 updateTitle();
+                WearSyncService.INSTANCE.syncConfig(
+                    requireContext(),
+                    credStore.getServerUrl(),
+                    credStore.getAppToken(),
+                    credStore.getSelectedChild()
+                );
             }
         });
 
@@ -150,6 +156,12 @@ public class LoggedInFragment extends BaseFragment {
             binding.babyViewPagerSwitcher.setCurrentItem(Math.max(0, childIndex), false);
 
             this.updateTitle();
+            WearSyncService.INSTANCE.syncConfig(
+                requireContext(),
+                credStore.getServerUrl(),
+                credStore.getAppToken(),
+                credStore.getSelectedChild()
+            );
         });
         stateTracker.setConnectionStateListener(
             (connected, disconnectedFor) -> {

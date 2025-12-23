@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Baby Buddy Wear</string>
+    <string name="title_activity_main">Baby Buddy Wear</string>
+    <string name="not_logged_in">Not logged in. Please log in on your phone.</string>
+</resources>
